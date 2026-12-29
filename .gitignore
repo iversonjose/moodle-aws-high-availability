@@ -43,7 +43,7 @@ terraform.rc
 # Uncomment the line below if you want to ignore planout files.
 # planout
 
-# Local secrets (commit only the file)
+# Local secrets (commit only the example file)
 .env
 .env.*
 !.env.example

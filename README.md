@@ -1,7 +1,3 @@
-# moodle-aws-high-availability
-Self-healing Moodle on AWS, built with Terraform
-
-
 # Self-healing Moodle on AWS
 
 ## Problem
