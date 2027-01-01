@@ -15,5 +15,28 @@ services:
       retries: 10
       start_period: 30s
 
+  web:
+    build: .
+    environment:
+      - MOODLE_DB_HOST=db
+      - MOODLE_URL=http://localhost:8080
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - moodledata:/var/www/moodledata
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   mysql_data:
+  moodledata:
